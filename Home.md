@@ -16,3 +16,4 @@ In order to make all this work we need the following hardware:
 [[images/usb2Serial.png]]
 ### Installing the software
 First we install **STM32CubeMX** which you can find at [https://www.st.com/en/development-tools/stm32cubemx.html](https://www.st.com/en/development-tools/stm32cubemx.html). When downloading the software you will get a zip file named en.stm32cubemx.zip. unzip it and use SetupSTM32CubeMX-4.26.0.linux to install the package. 
+Next we need the **eclipse** plugin. Start eclipse and select Help -> Install New Software and add the new repository at [http://ac6-tools.com/Eclipse-updates/org.openstm32.system-workbench.update-site-v2](http://ac6-tools.com/Eclipse-updates/org.openstm32.system-workbench.update-site-v2).
