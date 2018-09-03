@@ -1,4 +1,4 @@
-The _HelloWorld_ program uses UART1 to send the _HelloWorld_ text to a serial terminal emulator like minicom on the PC. UART1 is hooked up to the Rak811 USB connector and can me connected to the PC through a standard microUSB cable. The Rak811 is then seen as a /dev/ttyUSBx device (x usually = 0).
+The _HelloWorld_ program uses UART1 on the Rak811 chip to send the _HelloWorld_ text to a serial terminal emulator like minicom on the PC. UART1 is hooked up to the Rak811 USB connector and can me connected to the PC through a standard microUSB cable. The Rak811 is then seen as a /dev/ttyUSBx device (x usually = 0).
 By defaults STM32CubeMX configures the UART as 
 * 115200 baud
 * 8 bits
