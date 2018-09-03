@@ -5,5 +5,6 @@ By default STM32CubeMX configures the UART as
 * 8 bits
 * 1 stop bit
 * no parity.
+
 Set up minicom accordingly and you should see a periodic "Hello World!" appear in its window.
 Since the UART is used in virtually all of the demo programs you may have a look on how it is set up at the end of [this page](https://afnog.iotworkshop.africa/do/view/LoraProject/STM32DevelopmentEnvironment).
