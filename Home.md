@@ -14,3 +14,5 @@ In order to make all this work we need the following hardware:
 [[images/stlink.png]]
 * A USB to serial adapter. The stm32f103c8t8 has a bootloader working with a serial line included in ROM. When something goes wrong we can always erase the flash and reset the device using a programming tool based on a USB to serial adapter.
 [[images/usb2Serial.png]]
+### Installing the software
+First we install **STM32CubeMX** which you can find at [https://www.st.com/en/development-tools/stm32cubemx.html](https://www.st.com/en/development-tools/stm32cubemx.html). When downloading the software you will get a zip file named en.stm32cubemx.zip. unzip it and use SetupSTM32CubeMX-4.26.0.linux to install the package. 
