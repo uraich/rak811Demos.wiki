@@ -1,0 +1,1 @@
+Differences in the setup between the STM32F103C8T6 BluePill board and the Rak811 are explained [here] (https://afnog.iotworkshop.africa/do/view/LoraProject/DevelopmentOnTheRak811Tracker)
