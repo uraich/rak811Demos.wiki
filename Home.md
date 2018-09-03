@@ -11,5 +11,6 @@ In order to make all this work we need the following hardware:
 * The STM32L151CB-A processor in the Rak811 chip
 [[images/Rak811Tracker.png]] [[images/rak811Interface.png]]
 * The STLink V2 debugging probe for ~ 2US$ on AliExpress. This probe actually contains an stmf103cbt8, which is a chip from the same processor family. The probe is used to flash the final program on the processor flash and to allow in-circuit debugging.
+[[images/stlink.png]]
 * A USB to serial adapter. The stm32f103c8t8 has a bootloader working with a serial line included in ROM. When something goes wrong we can always erase the flash and reset the device using a programming tool based on a USB to serial adapter.
-
+[[images/usb2Serial.png]]
