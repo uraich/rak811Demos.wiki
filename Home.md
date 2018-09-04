@@ -69,3 +69,6 @@ Next let's select the clocks switching to clock configuration.
 I selected the high speed clock from the 8MHZ input, increase thee frequency by 9 in the PLL and divided it down again by 2 to end up with 36 MHz on the ABP1 peripheral clocks. Change the parameters as shown. 
 
 ![stm32CubeMXGpio](images/stm32CubeMXGpio.png)
+
+Finally we are ready to generate the project code. Select Project -> Settings, give a project name and select the SW4STM32 IDE.
+
