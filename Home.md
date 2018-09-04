@@ -53,11 +53,12 @@ Here is the pinout of the blue pill board:
 ![bluepillPinout](images/bluepillPinout.png)
 
 Start STM32CubeMX, create a new project and select the stm32f103c8 chip: 
+
 ![stm32CubeMXStart](images/stm32CubeMXStart.png)
 
 ![stm32CubeMXChip](images/stm32CubeMXChip.png)
 
-When starting the project we will get an diagram of the chip pinout and we can select the pin functions. First expand the SYS folder and select Serial Wire as debug function. Then expand RCC and enable the high speed clock with Crystal/Ceramic Resonator. Finally click on the pin below VBAT (PC13-TAMPER_RTC) and select GPIO_Output. The pins selected this way will turn green on the pin diagram. 
+When starting the project we will get a diagram of the chip pinout and we can select the pin functions. First expand the SYS folder and select Serial Wire as debug function. Then expand RCC and enable the high speed clock with Crystal/Ceramic Resonator. Finally click on the pin below VBAT (PC13-TAMPER_RTC) and select GPIO_Output. The pins selected this way will turn green on the pin diagram. 
 
 ![stm32CubeMXSelectPins[(images/stm32CubeMXSelectPins.png)
 
