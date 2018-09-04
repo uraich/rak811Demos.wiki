@@ -72,3 +72,66 @@ I selected the high speed clock from the 8MHZ input, increase thee frequency by 
 
 Finally we are ready to generate the project code. Select Project -> Settings, give a project name and select the SW4STM32 IDE.
 
+![stm32CubeMXblinkDemoSettings](images/stm32CubeMXblinkDemoSettings.png)
+
+Now start eclipse. Once eclipse is up, select Import Project on the STM32CubeMX window saying that code generation was successful. 
+
+![stm32CubeMCProjectDone](images/stm32CubeMCProjectDone.png)
+
+### Adding user code
+In the project's endless loop we will have to add code to switch the GPIO Pin 13 on and off as well as calls to a delay routine waiting for some 500-1000 ms between each switch. These functions are available in the HAL (Hardware Access Layer) library whose source code is added to the project by STM32CodeMX. *HAL_Delay(uint32_t Delay)* is defined in stm32f1xx_hal.c which you find in the Drivers directory. The parameter *Delay* is a value given in ms. 
+
+![HAL_Delay](images/HAL_Delay.png)
+
+The routine to set and reset the GPIO pin is provided by stm32f1xx_hal_gpio.c: 
+
+![gpioWritePin](gpioWritePin.png)
+
+The code we have to add therefore looks like this: 
+
+![ledCode](images/ledCode.png)
+
+Now we are ready to build the project. Select it, right click on it and select and select
+* Clean Project followed by
+* Build Project 
+
+![build](images/build.png)
+
+ Make sure there are no compilation errors!
+
+Next we must flash the newly built project. Connect the STLink probe to the BluePill board as indicated on both devices.
+* SWCLK
+* SWDIO
+* GND
+* 3.3V 
+must be connected. Plug the STLink probe into the PC.
+
+lsusb should show you the ST-LINK/V2 device. 
+
+![stlinklsusb](images/stlinklsusb.png)
+
+In order to flash the code we start the debugger clicking the down arrow on the bug symbol and select Debug as Ac6STM32 C/C++ application.
+
+![startDebug](images/startDebug.png)
+
+Unfortunately this did not work in my case as eclipse did not find arm-none-eabi-gdb, the debugger. I find that in my installation
+~/.p2/pool/plugins/fr.ac6.mcu.externaltools.arm-none.linux64_1.16.0.201807130628/tools/compiler
+is an empty directory. I replace it with a link to st-gnu-arm-gcc-7-2017-q4-major_gdb-5_4-2016q3
+
+This brings me a little further: 
+
+![debugConfigErr](images/debugConfigErr.png)
+
+I cannot access the target with st-flash any more. In this case all I managed to do is erasing the flash using the serial line.
+
+Connect Tx of the USB to serial converter to A9 and Rx to A10 of the BluePill.Connect 3.3V and GND. Set the boot0 jumper to 3.3V. Insert the USB to serial converter into the PC and erase the stm32 flash with
+stm32loader.py -e -p /dev/ttyUSB0.
+ 
+![stm32loader](images/stm32loader.png)
+
+After this procedure everything worked fine again if I did not forget to set the boot0 jumper back to GND. 
+
+### Printing text with printf to the serial line
+Being able to print debugging information to a console can be a great debugging help and it allows to visualize results like readout values from sensors. In order to do this we must first enable the USART, which can easily be done with STM32CubeMX: 
+
+![usart1](images/usart1.png)
