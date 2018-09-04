@@ -155,4 +155,4 @@ Right click on the project name in eclipse and select properties. Click on C/C++
 
 has the expected result in minicom connected to the USART: 
 
-![floatPrintfRes](floatPrintfRes.png)
+![floatPrintfRes](images/floatPrintfRes.png)
