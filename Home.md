@@ -135,3 +135,24 @@ After this procedure everything worked fine again if I did not forget to set the
 Being able to print debugging information to a console can be a great debugging help and it allows to visualize results like readout values from sensors. In order to do this we must first enable the USART, which can easily be done with STM32CubeMX: 
 
 ![usart1](images/usart1.png)
+
+When we enable the USART to be an asynchronous port we immediately the to which the Rx and Tx signals of the port art connected. Hook PA10 up to the Rx line of an USB to serial converter and PA9 to its Tx and insert the USB to serial adapter into the PC's USB slot. Clicking on the Configuration tab in STM32CubeMX and then on USART1 brings up a window showing the default configuration (which fits us well). 
+
+![usart1Config](images/usart1Config.png)
+
+After code generation we can get access to the USART. The HAL library has routines giving access to the port like HAL_UART_Transmit and HAL_UART_Receive but it is also possible to the standard C printf call. In order to enable this copy syscalls.c from your STM32CubeMX distribution (STM32CubeMX _Installation_Dir/db/plugins/projectmanager/src/syscalls.c) to the Src directory of your project. Having a look at the beginning of the code shows us that all we have to do is overriding the __io_putchar and __io_getchar. I add a C file named uart_io.c with the following contents to the Src directory: 
+
+![uart_io](images/uart_io.png)
+
+Now you can try a "Hello World" program printing the text with printf.
+
+Any formatted printf work ... except printing floating point numbers. Unfortunately floating point printing is disabled in the compiler by default. This however can be corrected:
+
+Right click on the project name in eclipse and select properties. Click on C/C++ build -> Settings (this may take a while to come up). Select MGU GCC Linker -> Miscellaneous and add
+-u _printf_float to the Linker flags. That's all! Now a print statement like this (from the BPM280 temperature and barometric pressure sensor library description) 
+
+![floatPrintf](images/floatPrintf.png)
+
+has the expected result in minicom connected to the USART: 
+
+![floatPrintfRes](floatPrintfRes.png)
