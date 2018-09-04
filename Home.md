@@ -11,4 +11,6 @@ In order to make all this work we need the following hardware:
 * The STLink V2 debugging probe again for ~ 2US$. This probe actually contains an stmf103cbt8, which is the same chip as our target processor but uses 128 kBytes of flash as compared to the stm32f103c8t8 which has 64kBytes. (This is what is announced when reading the chip but in fact there are usually also 128 kBytes available, but not guarantied to work) 
 * A USB to serial adapter. The stm32f103c8t8 has a bootloader working with a serial line included in ROM. When something goes wrong we can always erase the flash and reset the device using a programming tool based on a USB to serial adapter.
 
-![stm32 photo](images/stm32.png)
+![stm32 photo](images/stm32.png) | ![stlink probe](stlink.png)
+---------------------------------|----------------------------
+STM32F103C8T6                    | stlink probe
