@@ -14,3 +14,18 @@ In order to make all this work we need the following hardware:
 ![stm32 photo](images/stm32.png) | ![stlink probe](images/stlink.png) | ![usb2Serial](images/usb2Serial.png)
 ---------------------------------|-----------------------------| --------------
 STM32F103C8T6                    | ST-Link V2 probe            | USB to Serial adapter
+
+From the software point of view we need:
+
+* STM32CubeMX from ST microelectronics, the processor configurator and code generator
+* Eclipse and the STM32 workbench plugin
+* The STLink software tools
+* The stm32loader.py Python script 
+
+### Installing the software
+ First we install **STM32CubeMX** which you find at [https://www.st.com/en/development-tools/stm32cubemx.html](https://www.st.com/en/development-tools/stm32cubemx.html). When downloading the software you will get a zip file named en.stm32cubemx.zip. unzip it and use SetupSTM32CubeMX-4.26.0.linux to install the package.
+
+Next we need the **eclipse plugin**. Start eclipse and select Help -> Install New Software and add the new repository at
+
+[http://ac6-tools.com/Eclipse-updates/org.openstm32.system-workbench.update-site-v2](http://ac6-tools.com/Eclipse-updates/org.openstm32.system-workbench.update-site-v2)
+![stm32workbenchSite](images/stm32workbenchSite.png)
