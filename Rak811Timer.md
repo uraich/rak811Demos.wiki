@@ -22,3 +22,10 @@ Of course the counter period for timer 4 is set to 200. Finally we must enable t
 ### The interrupt callbacks 
 When the timer triggers the interrupt service routine HAL_TIM_IRQHandler is called. This routine is part of stm32l1xx_hal_tim.c which you find in the Drivers directory. This routine resets the interrupt source and calls HAL_TIM_PeriodElapsedCallback(htim) which is declared "weak" and can therefore be overridden.
 
+![Rak811TimInt](images/Rak811TimInt.png)
+
+In our own HAL_TIM_PeriodElapsedCallback we can find out from the htim parameter which of the 2 timers is responsible for the interrupt and treat it correspondingly. 
+
+![Rak811TimerCallback](images/Rak811TimerCallback.png)
+
+
