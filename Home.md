@@ -50,7 +50,21 @@ Finally we download the Python script which allows us to flash the stm32f103c8t3
 
 Here is the pinout of the blue pill board: 
 
-![bluepillPinout](images(bluepillPinout.png)
+![bluepillPinout](images/bluepillPinout.png)
 
-Start STM32CubeMX, create a new project and select the srm32f103c8 chip: 
+Start STM32CubeMX, create a new project and select the stm32f103c8 chip: 
 ![stm32CubeMXStart](images/stm32CubeMXStart.png)
+
+![stm32CubeMXChip](images/stm32CubeMXChip.png)
+
+When starting the project we will get an diagram of the chip pinout and we can select the pin functions. First expand the SYS folder and select Serial Wire as debug function. Then expand RCC and enable the high speed clock with Crystal/Ceramic Resonator. Finally click on the pin below VBAT (PC13-TAMPER_RTC) and select GPIO_Output. The pins selected this way will turn green on the pin diagram. 
+
+![stm32CubeMXSelectPins[(images/stm32CubeMXSelectPins.png)
+
+Next let's select the clocks switching to clock configuration. 
+
+![stm32CubeMXClock](images/stm32CubeMXClock.png)
+
+I selected the high speed clock from the 8MHZ input, increase thee frequency by 9 in the PLL and divided it down again by 2 to end up with 36 MHz on the ABP1 peripheral clocks. Change the parameters as shown. 
+
+![stm32CubeMXGpio](images/stm32CubeMXGpio.png)
