@@ -26,6 +26,31 @@ From the software point of view we need:
  First we install **STM32CubeMX** which you find at [https://www.st.com/en/development-tools/stm32cubemx.html](https://www.st.com/en/development-tools/stm32cubemx.html). When downloading the software you will get a zip file named en.stm32cubemx.zip. unzip it and use SetupSTM32CubeMX-4.26.0.linux to install the package.
 
 Next we need the **eclipse plugin**. Start eclipse and select Help -> Install New Software and add the new repository at
-
 [http://ac6-tools.com/Eclipse-updates/org.openstm32.system-workbench.update-site-v2](http://ac6-tools.com/Eclipse-updates/org.openstm32.system-workbench.update-site-v2)
+
 ![stm32workbenchSite](images/stm32workbenchSite.png)
+
+Now install all plugins from this site.
+
+The tools for the STLink V2 debugger probe can be found at [https://github.com/texane/stlink](https://github.com/texane/stlink). Download and build the tools:
+
+git clone https://github.com/texane/stlink.git
+
+*make*
+
+You will find the binaires + shared library under build/Release. Some further tools are under build/Release/src.
+
+Installing openocd is simple (if it is not already installed) as it is part of the Ubuntu repository. Therefore sudo apt install openocd will do the trick.
+
+Make sure that all these binaries are visible in the execution path.
+
+Finally we download the Python script which allows us to flash the stm32f103c8t3 through the USB to serial converter. You find it at [https://github.com/jsnyder/stm32loader](https://github.com/jsnyder/stm32loader). 
+### Creating the C template for the Blinking LED program
+ On the stm32f103c8t6 the user LED is connected to pin 13 on GPIO port C, therefore PC13.
+
+Here is the pinout of the blue pill board: 
+
+![bluepillPinout](images(bluepillPinout.png)
+
+Start STM32CubeMX, create a new project and select the srm32f103c8 chip: 
+![stm32CubeMXStart](images/stm32CubeMXStart.png)
