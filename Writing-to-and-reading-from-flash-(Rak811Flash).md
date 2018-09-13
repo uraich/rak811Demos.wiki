@@ -15,13 +15,16 @@ Then we add a section to contain the information to we written and we define a g
 ### The C code to read and write the flash page 
 Reading the flash memory is rather easy: We simply copy the page into a local buffer: 
 ![readFlashData](images/readFlashData.png]
-The function is called as follows: 
+The function is called as follows:
+ 
 ![readFlashCall](images/readFlashCall.png)
 _hello is the global variable defined in the linker script. When running the program and checking for the address we see that we get what we expect: 
+
 ![readFlash](images/readFlash.png)
 ### An error in the flash status register 
 Erasing the flash failed because I got the OPTVERR bit set in the flash status register. This happens when the option bytes are wrongly set up: 
 ![optionBytes](images/optionBytes.png)
+
 As you can see from this snippet from the STM32L151CB-A reference manual there are 2 option bytes and their complement in an 32 bit word. When the option byte complement does not fit the option byte, this error is generated. Overwriting the option bytes is a rather complex procedure but resetting the error bit is very easy: You must simply set the corresponding bit to one.
 
 This is done in this piece of code:
