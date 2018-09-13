@@ -40,6 +40,8 @@ Now we can erase the sector. Normally the flash is write protected and we must f
 
 Re-reading and printing the page contents shows that all bytes are zero after erase.
 
+![afterFlashErase](images/afterFlashErase.png)
+
 Then we can write the data and read back to verify. 
 
 ![writeFlashData](images/writeFlashData.png)
