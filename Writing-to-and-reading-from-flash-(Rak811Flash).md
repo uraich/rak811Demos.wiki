@@ -30,7 +30,7 @@ As you can see from this snippet from the STM32L151CB-A reference manual there a
 This is done in this piece of code:
 ![flashResetError](flashResetError.png)
 Again the print-out from the program confirms that the error bit has been reset. 
-![optionByteReg](images/optionByteReg)
+![optionByteReg](images/optionByteReg.png)
 Now we can erase the sector. Normally the flash is write protected and we must first unlock it with the HAL_FLASH_Unlock function. Once the erase has ended we write-lock the flash again. When writing the flash we have to go through the same procedure. 
 ![erasePage](images/erasePage.png)
 Re-reading and printing the page contents shows that all bytes are zero after erase.
